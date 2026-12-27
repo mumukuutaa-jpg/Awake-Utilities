@@ -1,0 +1,19 @@
+name: Unzip website
+on: push
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f awake-website.zip ]; then
+            unzip -o awake-website.zip
+            rm awake-website.zip
+            git config user.name "github-actions"
+            git config user.email "github-actions@github.com"
+            git add -A
+            git commit -m "Add website"
+            git push
+          fi
